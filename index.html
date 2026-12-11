@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearth &amp; Hen · Traditional Artisan Bakery</title>
+  <meta name="description" content="Hand-made sourdough, bagels and pastries from a wood-fired brick oven, delivered warm. (Demo store)">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Traditional<br>Artisan Bakery</h1>
+          <p>Hearth &amp; Hen is dedicated to producing breads using traditional baking techniques: handmade bread, granola, cookies and more, with simple, high-quality ingredients. All baked locally in our wood-fired brick oven.</p>
+          <a href="#favourites" class="btn">Shop Now</a>
+        </div>
+        <div class="hero-feature">
+          Country<br>Sourdough
+          <span>$5.00</span>
+          <button class="btn btn-sm" data-quick-add="country-sourdough">Add to cart</button>
+        </div>
+        <div class="hero-meta">
+          <div class="loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span>14 Mill Lane,<br>Old Town</span>
+          </div>
+          <button class="how" id="how-btn">
+            <span class="txt">See how<br>we make it</span>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER FAVOURITES -->
+    <section class="section" id="favourites">
+      <div class="wrap">
+        <div class="fav-head">
+          <div class="filters" role="tablist" aria-label="Filter products">
+            <span class="label">Filter by:</span>
+            <button class="filter-btn active" data-filter="all">All favourites</button>
+            <button class="filter-btn" data-filter="daily">Daily items</button>
+            <button class="filter-btn" data-filter="pastry">Pastry</button>
+            <button class="filter-btn" data-filter="specialty">Specialty</button>
+          </div>
+          <h2 class="title-gold">Customer<br>Favourites</h2>
+          <div class="order-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Order by 8pm for next-morning delivery. Weekend pre-orders close Friday 6pm.</span>
+          </div>
+        </div>
+        <div class="grid" id="fav-grid"></div>
+        <div class="center mt-40"><a href="shop.html" class="btn">View All</a></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="wrap story">
+        <div class="story-img">
+          <img src="images/country-sourdough.jpg" alt="A floured round sourdough loaf with a cross score" loading="lazy">
+          <div class="stamp"><div><b>36h</b>slow fermented</div></div>
+        </div>
+        <div>
+          <span class="eyebrow">About us</span>
+          <h2>Bread the way it<br>used to be made</h2>
+          <p>We started with a single starter, a borrowed brick oven and a simple idea: good bread needs only flour, water, salt and time. Twenty years later we still mix every batch by hand, ferment slowly overnight, and bake on the hearth at dawn.</p>
+          <p>Our flour is organic and stone-milled by small regional growers. No improvers, no preservatives, nothing you can't pronounce.</p>
+          <div class="values">
+            <div><strong>Organic flour</strong>Stone-milled from local farms</div>
+            <div><strong>Wood-fired</strong>Baked on a brick hearth</div>
+            <div><strong>Zero waste</strong>Day-old loaves go to the food bank</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW DELIVERY WORKS -->
+    <section class="section band" id="delivery">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Delivery &amp; pickup</span>
+          <h2 class="title-gold" style="margin-top:10px">Warm from our oven<br>to your door</h2>
+          <p>Choose a delivery window at checkout. We bake to order overnight and our riders leave the bakery as soon as your bread has cooled enough to bag.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><h3>Pick your bakes</h3><p>Fill your basket with loaves, bagels and pastries. No minimum order.</p></div>
+          <div class="step"><h3>Choose a time</h3><p>Pick a delivery window, express delivery within 90 minutes, or free pickup.</p></div>
+          <div class="step"><h3>Pay securely</h3><p>Card, digital wallet, or cash/card on delivery. You'll get a receipt instantly.</p></div>
+          <div class="step"><h3>Track it live</h3><p>Follow your order from the oven to your door on the tracking page.</p></div>
+        </div>
+        <div class="zones">
+          <div class="zone"><h4>Zone 1 · Old Town <span>$3.99</span></h4><p>Within 3 km of the bakery. Free over $40. Windows from 7am.</p></div>
+          <div class="zone"><h4>Zone 2 · Riverside &amp; Northgate <span>$5.99</span></h4><p>3–8 km. Free over $40. Windows from 8am.</p></div>
+          <div class="zone"><h4>Zone 3 · Outer suburbs <span>$8.99</span></h4><p>8–15 km. Delivered in insulated bags. Windows from 9am.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="section" id="locations">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Locations</span>
+          <h2 class="title-gold" style="margin-top:10px">Visit the bakery</h2>
+        </div>
+        <div class="locations">
+          <div class="location">
+            <div>
+              <h3>Old Town Bakehouse</h3>
+              <p>14 Mill Lane, Old Town<br>Our original bakery and wood-fired oven.<br>Free pickup from 7am.</p>
+            </div>
+            <table><tr><td>Tue–Fri</td><td>7am – 6pm</td></tr><tr><td>Sat–Sun</td><td>7am – 3pm</td></tr><tr><td>Mon</td><td>Closed</td></tr></table>
+          </div>
+          <div class="location">
+            <div>
+              <h3>Riverside Café</h3>
+              <p>2 Wharf Street, Riverside<br>Coffee, pastries and lunch sandwiches.<br>Free pickup from 8am.</p>
+            </div>
+            <table><tr><td>Tue–Fri</td><td>8am – 5pm</td></tr><tr><td>Sat–Sun</td><td>8am – 4pm</td></tr><tr><td>Mon</td><td>Closed</td></tr></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section band">
+      <div class="wrap">
+        <div class="quotes">
+          <blockquote class="quote"><p>"The country sourdough is the best I've had outside of France. It arrives still slightly warm."</p><cite>Sample review, demo content</cite></blockquote>
+          <blockquote class="quote"><p>"Saturday bagel delivery has become a family ritual. The multigrain ones disappear in minutes."</p><cite>Sample review, demo content</cite></blockquote>
+          <blockquote class="quote"><p>"Those pecan swirls should come with a warning. Flaky, buttery, not too sweet."</p><cite>Sample review, demo content</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap contact">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2 class="title-gold" style="text-align:left;margin-top:10px">Get in touch</h2>
+          <p style="color:var(--muted)">Wholesale enquiries, custom celebration orders, or a question about an allergen? We'd love to hear from you.</p>
+          <ul class="contact-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>14 Mill Lane, Old Town</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+1 555 018 2733</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@hearthandhen.example</li>
+          </ul>
+        </div>
+        <form class="panel" id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field full"><label for="c-topic">Topic</label>
+              <select id="c-topic" name="topic"><option>General question</option><option>Custom / celebration order</option><option>Wholesale</option><option>Allergens</option><option>An existing order</option></select>
+            </div>
+            <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+          </div>
+          <div class="step-actions"><span class="form-note">We reply within one working day.</span><button class="btn" type="submit">Send message</button></div>
+          <div id="contact-ok" class="success-msg hidden" style="margin-top:16px"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="wrap">
+      <div class="newsletter">
+        <div><h3>Fresh from the oven</h3><p>Weekly specials and new bakes, straight to your inbox. No spam.</p></div>
+        <form id="news-form" novalidate>
+          <label for="news-email" class="sr-only">Email address</label>
+          <input id="news-email" type="email" placeholder="Your email address" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

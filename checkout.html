@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout · Hearth &amp; Hen</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <section class="page-hero" style="padding-bottom:10px">
+      <div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / Checkout</div>
+      <h1>Checkout</h1>
+    </section>
+
+    <div id="empty-state" class="hidden cart-empty">
+      <p>Your basket is empty, so there's nothing to check out yet.</p>
+      <a class="btn" href="shop.html">Browse the bakery</a>
+    </div>
+
+    <div class="checkout" id="checkout">
+      <div>
+        <ol class="stepper" id="stepper">
+          <li class="active">Delivery</li>
+          <li>Payment</li>
+          <li>Review</li>
+        </ol>
+
+        <!-- STEP 1: DELIVERY -->
+        <form class="step-pane" id="step-1" novalidate>
+          <div class="panel">
+            <h2>Contact details</h2>
+            <p class="sub">We'll send your receipt and delivery updates here.</p>
+            <div class="form-grid">
+              <div class="field"><label for="f-first">First name</label><input id="f-first" autocomplete="given-name" required></div>
+              <div class="field"><label for="f-last">Last name</label><input id="f-last" autocomplete="family-name" required></div>
+              <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000" required></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>How would you like it?</h2>
+            <p class="sub">Free delivery in Zones 1–2 on orders over $40.</p>
+            <div class="choice-grid" id="method-choices">
+              <div class="choice"><input type="radio" name="method" id="m-delivery" value="delivery" checked><label for="m-delivery"><strong>Scheduled delivery <span id="fee-delivery">from $3.99</span></strong><small>Choose a day and a 2-hour window</small></label></div>
+              <div class="choice"><input type="radio" name="method" id="m-express" value="express"><label for="m-express"><strong>Express <span>+$6.00</span></strong><small id="express-note">Today, within 90 minutes</small></label></div>
+              <div class="choice"><input type="radio" name="method" id="m-pickup" value="pickup"><label for="m-pickup"><strong>Pickup <span>Free</span></strong><small>Collect from one of our bakeries</small></label></div>
+            </div>
+
+            <!-- address -->
+            <div id="address-block">
+              <h3>Delivery address</h3>
+              <div class="form-grid">
+                <div class="field full"><label for="f-addr">Street address</label><input id="f-addr" autocomplete="address-line1" required></div>
+                <div class="field"><label for="f-apt">Apartment, suite (optional)</label><input id="f-apt" autocomplete="address-line2"></div>
+                <div class="field"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" required></div>
+                <div class="field"><label for="f-zone">Delivery zone</label>
+                  <select id="f-zone" required>
+                    <option value="">Select your area…</option>
+                    <option value="z1">Zone 1 · Old Town (0–3 km): $3.99</option>
+                    <option value="z2">Zone 2 · Riverside &amp; Northgate (3–8 km): $5.99</option>
+                    <option value="z3">Zone 3 · Outer suburbs (8–15 km): $8.99</option>
+                  </select>
+                </div>
+                <div class="field"><label for="f-zip">Postal code</label><input id="f-zip" autocomplete="postal-code" required></div>
+                <div class="field full"><label for="f-notes">Delivery instructions (optional)</label><textarea id="f-notes" rows="2" placeholder="Gate code, leave with concierge, etc."></textarea></div>
+              </div>
+            </div>
+
+            <!-- pickup -->
+            <div id="pickup-block" class="hidden">
+              <h3>Pickup location</h3>
+              <div class="choice-grid">
+                <div class="choice"><input type="radio" name="loc" id="l-old" value="Old Town Bakehouse · 14 Mill Lane" checked><label for="l-old"><strong>Old Town Bakehouse</strong><small>14 Mill Lane · from 7am</small></label></div>
+                <div class="choice"><input type="radio" name="loc" id="l-river" value="Riverside Café · 2 Wharf Street"><label for="l-river"><strong>Riverside Café</strong><small>2 Wharf Street · from 8am</small></label></div>
+              </div>
+            </div>
+
+            <!-- schedule -->
+            <div id="schedule-block">
+              <h3 id="schedule-title">Delivery day</h3>
+              <div class="slots" id="dates"></div>
+              <h3>Time window</h3>
+              <div class="slots" id="slots"></div>
+              <p class="form-note" id="slot-err" style="color:var(--danger)"></p>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <a href="shop.html" class="link">← Continue shopping</a>
+            <button class="btn" type="submit">Continue to payment</button>
+          </div>
+        </form>
+
+        <!-- STEP 2: PAYMENT -->
+        <form class="step-pane hidden" id="step-2" novalidate>
+          <div class="panel">
+            <h2>Payment</h2>
+            <p class="sub">All transactions are simulated. No real payment is taken.</p>
+            <div class="choice-grid" style="margin-bottom:24px">
+              <div class="choice"><input type="radio" name="pay" id="p-card" value="card" checked><label for="p-card"><strong>Credit / debit card</strong><small>Visa, Mastercard, Amex</small></label></div>
+              <div class="choice"><input type="radio" name="pay" id="p-wallet" value="wallet"><label for="p-wallet"><strong>Digital wallet</strong><small>Approve on your phone</small></label></div>
+              <div class="choice"><input type="radio" name="pay" id="p-cod" value="cod"><label for="p-cod"><strong id="cod-title">Pay on delivery</strong><small id="cod-sub">Cash or card to the rider</small></label></div>
+            </div>
+
+            <div id="card-pane">
+              <div class="card-visual" aria-hidden="true">
+                <span class="cv-brand" id="cv-brand"></span>
+                <span class="chip-ic"></span>
+                <span class="cv-num" id="cv-num">•••• •••• •••• ••••</span>
+                <div class="cv-row"><div>Card holder<b id="cv-name">YOUR NAME</b></div><div>Expires<b id="cv-exp">MM/YY</b></div></div>
+              </div>
+              <div class="form-grid">
+                <div class="field full"><label for="c-num">Card number</label><input id="c-num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23"></div>
+                <div class="field full"><label for="c-name">Name on card</label><input id="c-name" autocomplete="cc-name"></div>
+                <div class="field"><label for="c-exp">Expiry (MM/YY)</label><input id="c-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
+                <div class="field"><label for="c-cvc">CVC</label><input id="c-cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
+              </div>
+              <div class="test-cards">
+                Test cards: <code>4242 4242 4242 4242</code> (approved) · <code>4000 0000 0000 0002</code> (declined) · any future expiry, any CVC.
+                <button type="button" class="link" id="fill-test" style="margin-left:6px">Fill test card</button>
+              </div>
+            </div>
+
+            <div id="wallet-pane" class="pay-alt hidden">
+              <div class="big">📱</div>
+              <p>After you place your order you'll be asked to approve the payment of <b class="js-total"></b> in your wallet app (simulated).</p>
+            </div>
+
+            <div id="cod-pane" class="pay-alt hidden">
+              <div class="big">💵</div>
+              <p id="cod-text">Pay <b class="js-total"></b> by cash or card when your order arrives.</p>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="link" data-back="1">← Back to delivery</button>
+            <button class="btn" type="submit">Review order</button>
+          </div>
+        </form>
+
+        <!-- STEP 3: REVIEW -->
+        <form class="step-pane hidden" id="step-3" novalidate>
+          <div class="panel">
+            <h2>Review &amp; place order</h2>
+            <p class="sub">Please check everything looks right.</p>
+            <div id="review"></div>
+            <label class="check"><input type="checkbox" id="terms"> <span>I agree to the terms of sale and understand this is a demo store and no real order or payment will be made.</span></label>
+            <p class="form-note" id="place-err" style="color:var(--danger);margin-top:12px"></p>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="link" data-back="2">← Back to payment</button>
+            <button class="btn" type="submit" id="place-btn">Place order · <span class="js-total"></span></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="panel summary" id="summary" aria-label="Order summary">
+        <h2 style="font-size:20px;margin-bottom:6px">Order summary</h2>
+        <div id="sum-lines"></div>
+        <div class="promo">
+          <label for="promo" class="sr-only">Promo code</label>
+          <input id="promo" placeholder="Promo code">
+          <button class="btn btn-ghost btn-sm" id="promo-apply" type="button">Apply</button>
+        </div>
+        <div class="promo-msg" id="promo-msg">Try <b>BREAD10</b>, <b>FIRSTLOAF</b> or <b>FREESHIP</b></div>
+        <div class="totals" id="sum-totals"></div>
+        <div class="secure"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="processing hidden" id="processing">
+    <div><div class="spinner"></div><p id="processing-text">Processing payment…</p></div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

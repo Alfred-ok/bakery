@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop · Hearth &amp; Hen</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <section class="page-hero">
+      <div class="crumbs"><a href="index.html">Home</a> / Shop</div>
+      <h1>The Bakery</h1>
+      <p>Everything is baked to order overnight. Order by 8pm for next-morning delivery.</p>
+    </section>
+
+    <div class="shop-bar">
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="daily">Daily items</button>
+        <button class="chip" data-cat="pastry">Pastry</button>
+        <button class="chip" data-cat="specialty">Specialty</button>
+      </div>
+      <div class="shop-tools">
+        <label for="search" class="sr-only">Search</label>
+        <input id="search" type="search" placeholder="Search breads, pastries…">
+        <label for="sort" class="sr-only">Sort</label>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <p class="result-count" id="count"></p>
+    <div class="grid" id="shop-grid"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = $("#shop-grid");
+      const params = new URLSearchParams(location.search);
+      const state = { cat: CATEGORIES[params.get("cat")] ? params.get("cat") : "all", q: "", sort: "featured" };
+
+      function render() {
+        const q = state.q.toLowerCase();
+        let list = PRODUCTS.filter((p) =>
+          (state.cat === "all" || p.category === state.cat) &&
+          (!q || (p.name + " " + p.ingredients + " " + p.tags.join(" ")).toLowerCase().includes(q))
+        );
+        if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+        if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+        if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+        grid.innerHTML = list.length ? list.map(productCard).join("") : `<p class="empty">No bakes match “${esc(state.q)}”.</p>`;
+        $("#count").textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
+        $$(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === state.cat));
+      }
+
+      $("#chips").addEventListener("click", (e) => {
+        const c = e.target.closest(".chip");
+        if (!c) return;
+        state.cat = c.dataset.cat;
+        history.replaceState(null, "", state.cat === "all" ? "shop.html" : "shop.html?cat=" + state.cat);
+        render();
+      });
+      $("#search").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); });
+      $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+
+      bindCards(grid);
+      render();
+      const open = params.get("product");
+      if (open) openProduct(open);
+    });
+  </script>
+</body>
+</html>
